@@ -5,13 +5,15 @@
 We give a complete written proof, by labelled-tree extension, of the negative answers to Carlo Perassi's question in Open problems, “Eight open items from the census of pairs”, row 713501167 [posing]. Carlo Perassi's public formalization with the Claude Opus 5.6 assistant, dated 28 December 2026, credits this countermodel to the present authors and proves the same conclusions with finite extensions in place of the tree [infinite]. The two laws in that row admit one countably infinite model in which both proposed identities fail, although both hold in every finite model. In the constructed model the second operation is cancellative on both sides, equality in (4704) holds exactly when y = z, and the second goal fails at every pair of inputs. The proof extends partial injections on mated vertices by adjoining labelled trees.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25820011](https://doi.org/10.5281/zenodo.25820011)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25820010](https://doi.org/10.5281/zenodo.25820010)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [perassi-duet-713501167-countable-countermodel](https://mathesis-omega-research.apps.chrono-ai.fun/papers/perassi-duet-713501167-countable-countermodel?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A tree proof of the two non-implications for Duet pair 713501167. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/perassi-duet-713501167-countable-countermodel?version=1
+Haobo Ma, Wenlin Zhang (2026). A tree proof of the two non-implications for Duet pair 713501167. Mathesis, version 1. https://doi.org/10.5281/zenodo.25820011
 
 ## Statement progress
 
