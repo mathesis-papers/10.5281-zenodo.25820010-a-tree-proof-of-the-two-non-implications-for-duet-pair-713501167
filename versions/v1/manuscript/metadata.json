@@ -1,0 +1,23 @@
+{
+  "abstract": "We give a complete written proof, by labelled-tree extension, of the negative answers to Carlo Perassi's question in Open problems, “Eight open items from the census of pairs”, row 713501167 [posing]. Carlo Perassi's public formalization with the Claude Opus 5.6 assistant, dated 28 December 2026, credits this countermodel to the present authors and proves the same conclusions with finite extensions in place of the tree [infinite]. The two laws in that row admit one countably infinite model in which both proposed identities fail, although both hold in every finite model. In the constructed model the second operation is cancellative on both sides, equality in (4704) holds exactly when y = z, and the second goal fails at every pair of inputs. The proof extends partial injections on mated vertices by adjoining labelled trees.",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "evidence_url": "https://github.com/carlok/duet/blob/e2eeaabeb9a2abd74540ffd92fe1e8afb30dc0ca/lean/Settled/Infinite713501167.lean",
+  "id": "perassi-duet-713501167-countable-countermodel",
+  "license": "cc-by-4.0",
+  "problem_ids": [
+    "perassi-duet-2026-pair-713501167"
+  ],
+  "revision": 1,
+  "summary": "A tree proof of the two negative answers for pair 713501167: one countably infinite model satisfies both laws, has a cancellative second operation, and fails both goals. Countable infinity is the least possible countermodel cardinality.",
+  "title": "A tree proof of the two non-implications for Duet pair 713501167",
+  "topic": "Finite versus infinite equational implication for two binary operations"
+}

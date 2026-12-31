@@ -1,0 +1,5 @@
+Law A: 216 triples. Law B: 36 pairs.
+4704 at the root: [150, 278, 1158, 1190, 1222, 1254]
+12727 left sides: [1286, 1318, 1350, 1382, 1414, 1446] right side: 2
+Configurations and inverse tests: {'equal': 11, 'c=a': 2, 'tree': 77, 'd=a': 2, 'indirect inverse': 1}
+Recorded arrows: 8704 frontier arrows: 1232

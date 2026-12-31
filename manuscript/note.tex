@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A tree proof of the two non-implications for Duet pair 713501167},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Countable countermodels and finite implications; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\newcommand{\duet}{https://github.com/carlok/duet/blob/e2eeaabeb9a2abd74540ffd92fe1e8afb30dc0ca}
+\newcommand{\posing}{https://github.com/carlok/duet/blob/9ea7b3d118f134c5e9ee3fb7af48f823863c5ee7}
+\raggedbottom
+\title{A tree proof of the two non-implications for Duet pair 713501167}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a complete written proof, by labelled-tree extension, of the negative
+answers to Carlo Perassi's question in \emph{Open problems}, ``Eight open items
+from the census of pairs'', row 713501167 \cite{posing}. Carlo Perassi's public
+formalization with the Claude Opus 5.6 assistant, dated 28 December 2026,
+credits this countermodel to the present authors and proves the same conclusions
+with finite extensions in place of the tree \cite{infinite}.
+The two laws in that row admit one countably infinite model
+in which both proposed identities fail, although both hold in every finite
+model. In the constructed model the second operation is cancellative on both
+sides, equality in (4704) holds exactly when $y=z$, and the second goal fails
+at every pair of inputs. The proof extends partial injections on mated vertices
+by adjoining labelled trees.
+\end{abstract}
+
+\section{The question and its answer}
+Perassi's original census question is ``Do A and B imply L?''
+\cite[``Eight open items from the census of pairs'', row 713501167]{posing}.
+The relevant row gives the laws
+\begin{align}
+ x\cdot(y\circ(z\cdot y))&=x\circ z, \tag{A}\label{law:A}\\
+ ((x\cdot x)\cdot y)\cdot x&=x\cdot y, \tag{B}\label{law:B}
+\end{align}
+and the two goals, quoted in mathematical notation,
+\begin{align}
+ x\circ(y\circ y)&=x\circ(z\circ z), \tag{4704}\label{goal:4704}\\
+ x\circ(x\circ(y\circ y))&=x\circ x. \tag{12727}\label{goal:12727}
+\end{align}
+Here a model is a set with two binary operations, and each law or goal is
+universally quantified over that set. Both implication questions are answered
+negatively by a single model below. Finite models cannot supply such an answer:
+Perassi's public formalization with the Claude Opus 5.5 assistant establishes
+both finite implications \cite{finite}.
+
+At the cited version of 28 December, the source heading is instead
+``Six open items from the census of pairs'', and this pair has been removed
+from the open table \cite{current}.
+The header of Perassi's public formalization with the Claude Opus 5.6 assistant
+credits the model to the present authors and replaces its tree by finite
+extensions of at most four new vertex pairs \cite[lines 4--8]{infinite}; in that
+form it proves the negative answers and the cancellation properties.
+Here we write out the tree extension with its complete conflict argument.
+For comparison, Bolan et al.
+\cite[Theorem~5.12, p.~27]{etp} give an abstract greedy-extension criterion
+for single-operation magmas; here the central step is compatibility of the
+labelled injections for two operations.
+
+\begin{theorem}\label{thm:main}
+There is a countably infinite set $V$ with binary operations $\cdot,\circ$
+such that $x\cdot(y\circ(z\cdot y))=x\circ z$ and
+$((x\cdot x)\cdot y)\cdot x=x\cdot y$ for all $x,y,z\in V$.
+The operation $\circ$ is cancellative on both sides: for $x,y,z\in V$,
+$x\circ y=x\circ z$ implies $y=z$, and $y\circ x=z\circ x$ implies $y=z$.
+For all $x,y,z\in V$,
+\[
+ x\circ(y\circ y)=x\circ(z\circ z)\quad\Longleftrightarrow\quad y=z,
+ \qquad x\circ(x\circ(y\circ y))\ne x\circ x.
+\]
+Consequently both universal goals \eqref{goal:4704} and \eqref{goal:12727}
+fail in this one model.
+\end{theorem}
+
+\paragraph{The construction behind the theorem.}
+Let $V$ denote the vertex set being constructed, and let $P$ be a disjoint
+set of auxiliary labels. The indices are the elements of $V\sqcup P$.
+Pair the vertices by a fixed-point-free involution \(x\mapsto\bar x\).
+Each vertex \(x\) has a label \(h(x)\), either a vertex or an auxiliary symbol.
+For each index \(i\) (any vertex or auxiliary symbol) we build an injection
+\(T_i\) of the vertex set into itself. Define
+\[
+ x\cdot y=T_{h(y)}x,\qquad x\circ y=T_y x.
+\]
+We arrange that \(T_{h(x)}\) swaps \(x,\bar x\), and that
+\begin{align}
+ T_{h(x)}(T_i\bar x)&=T_i x, \tag{1}\\
+ h(T_{T_{h(y)}z}y)&=z. \tag{2}
+\end{align}
+Equation (2) gives (A). Since \(x\cdot x=\bar x\), equation (1) with
+\(i=h(y)\) gives (B). Taking \(z=\bar y\) in (2) gives the key identity
+\[
+                        h(y\circ y)=\bar y.
+\]
+It remains to realize these rules with every row \(i\mapsto T_i x\)
+injective on vertex indices.
+\section{Extending the partial maps}\label{sec:extend}
+Give each vertex its round of birth \(\rho(x)\), shared with its mate.
+Each pair has at most one vertex label, strictly older than its owner.
+Every auxiliary label is private to one vertex and has its owner's birth date.
+Begin in round zero with \(r,\bar r\) carrying different private labels,
+both of whose maps swap the pair.
+
+At each round the maps are partial injections without fixed points. Each
+domain is a union of pairs. Both label maps of a pair swap it. We require
+(1) whenever the two inner values are defined. Write \(D_i(j)\) for the
+unique preimage of \(j\) under \(T_i\) when it exists. If the target $j$ is an auxiliary symbol, $D_i(j)$ is undefined,
+since every map takes values in the vertex set. The partial form of (2) is
+\[
+ h(T_j y)=D_{h(y)}(j)\qquad\text{whenever both sides are defined.}
+ \tag{3}
+\]
+An arrow \(T_i x=w\) has \(\rho(w)\ge\rho(x)\) and
+\(\rho(w)\ge\rho(i)\), with the latter inequality strict for a vertex index.
+We maintain one further condition. For every pair with vertex label \(a\)
+and private label \(b\),
+\[
+             T_a s=T_b t\quad\Longrightarrow\quad
+             \rho(s),\rho(t)>\rho(a).                         \tag{4}
+\]
+These requirements hold initially.
+
+For every old index \(i\) missing on an old pair \(x,\bar x\), use a
+separate set of new vertices. Put \(a=h(x)\), \(b=h(\bar x)\), orienting
+the pair so that \(b\) is private. Then \(i\ne a,b\). Set
+\[
+ T_i x=u,\quad T_i\bar x=v,\qquad T_a v=u,\quad T_b u=v.       \tag{5}
+\]
+Both targets \(u,v\) are new and distinct. In fact every arrow added this round has a new
+target, so the preimages of old vertices cannot change. Choose \(d=h(v)\)
+and then \(c=h(u)\) as follows.
+\begin{itemize}
+\item Use \(d=D_b(i)\) if defined, and a fresh private label otherwise.
+\item Use \(c=D_a(i)\) or \(c=D_d(a)\) if defined, and a fresh private
+label if neither exists.
+\end{itemize}
+The two prescriptions for \(c\) cannot coexist. Otherwise \(a,d\) are
+vertices and \(T_a s=i=T_b d\) for some \(s\), so (4) gives
+\(\rho(d)>\rho(a)\), whereas \(T_d c=a\) implies \(\rho(a)>\rho(d)\).
+For $T_i x=u$ and $T_i\bar x=v$, condition (3) respectively requires
+$c=D_a(i)$ and $d=D_b(i)$ whenever those inverses exist. For $T_a v=u$
+it requires $c=D_d(a)$ if that inverse exists; if $a$ is private it imposes
+nothing. The index $b$ of $T_bu=v$ is private, so it imposes nothing.
+Thus the choice enforces (3) for every arrow in (5).
+
+Neither \(c\) nor \(d\) equals \(i\). A direct inverse giving \(i\) would
+be a fixed point. For the other inverse \(T_d c=a\), the index \(d\)
+must be a vertex, since a new private map cannot hit \(a\). Thus
+\(T_b d=i\) and \(\rho(c)\le\rho(a)<\rho(b)\le\rho(i)\).
+Also \(c,d\ne b\), since each is a vertex or a new symbol.
+
+\paragraph{When \(c=a\) or \(d=a\).}
+Here \(a\) is a vertex. If \(c=a\), then \(i=T_a a\), since \(T_d a=a\)
+is impossible. Condition (4) excludes \(i\) from the range of \(T_b\).
+If \(d=a\), then \(i=T_b a\), and (4) excludes \(i\) from the range of
+\(T_a\), while \(D_a(a)\) is undefined: the strict age bound for a vertex index
+prevents any arrow of \(T_a\) from having target \(a\). Thus the other label is fresh
+in either case. Make \(u,v\) mates, and let \(T_a,T_b\) and the fresh
+label map all swap them. Swaps satisfy (1) here, and neither label map
+can hit the old vertex \(a\), as required for (3).
+\section{Equal labels and the tree construction}\label{sec:tree}
+\paragraph{When \(c=d=e\).}
+The common label is an old vertex different from \(a\).
+Make two pairs \(u,\bar u\) and \(v,\bar v\), with fresh private labels
+\(p,q\) on \(\bar u,\bar v\), respectively. Complete (5) by setting
+\[
+ T_a\bar v=\bar u,\qquad T_b\bar u=\bar v.
+\]
+Let each of \(T_e,T_p,T_q\) swap both pairs. The six indices
+\(i,a,b,e,p,q\) are distinct. The two equations (1) for \(T_a\) read
+\(T_e\bar u=u\) and \(T_q u=\bar u\), and those for \(T_b\) read
+\(T_e\bar v=v\) and \(T_p v=\bar v\). They all hold. The extra arrows
+with private index impose nothing in (3). For \(T_a\bar v\) a new
+private map cannot hit the old index \(a\), and for the \(T_e\) swaps
+neither \(T_e\) nor a new private map can hit \(e\).
+
+\paragraph{The remaining case.}
+Now \(i,a,b,c,d\) are pairwise distinct. Make \(u,v\) the first two
+active vertices of a tree. Each active vertex \(t\) has a passive mate
+\(\bar t\). Put \(p_t=h(t)\), \(q_t=h(\bar t)\), so \(p_u=c,p_v=d\).
+Every \(q_t\) is fresh private, as is every \(p_t\) beyond the first two.
+Both label maps swap their own pair.
+
+Write \(t\xrightarrow{s}w\) for \(T_s t=w\). Start with the two directions
+\(v\xrightarrow{a}u\) and \(u\xrightarrow{b}v\) of one edge.
+Expand each directed tree edge \(t\xrightarrow{s}w\) once by adding a
+new active vertex \(z\) with its passive mate, labels and swaps. Put
+\[
+ T_s\bar t=z,\qquad
+ z\xrightarrow{p_t}w,\qquad w\xrightarrow{q_t}z.                \tag{6}
+\]
+The last two arrows are a new edge in both directions. Expand these
+directions in the next generation. The first arrow is the companion
+of \(T_s t=w\), and the other two give exactly (1) for that pair.
+All generations belong to the same round.
+
+\paragraph{Why no arrows conflict.}
+The index on each directed edge avoids the two labels at either endpoint.
+The two labels at distinct active vertices are disjoint: initially
+$c\ne d$, the passive labels are fresh, and every subsequent active
+vertex receives two fresh private labels. The edge-index assertion holds
+at the start. In (6) the two indices are labels of \(t\),
+distinct from those of \(w\) and from both fresh labels of \(z\).
+
+For an active \(w\), let \(t_0\) be its neighbor at birth. Its successive
+neighbors \(t_{k+1}\) arise by expanding \(t_k\to w\).
+Write \(r_0,s_0\) for the indices of \(w\to t_0,t_0\to w\), respectively,
+and \(j\) for the extra incoming index at birth, from (5) or the first
+arrow of (6). Apart from the two swaps, the complete lists at \(w\) are
+\[
+\begin{array}{ll}
+ \text{outgoing}&r_0,\ q_{t_0},\ q_{t_1},\ldots\\
+ \text{incoming}&j,\ s_0,\ p_{t_0},\ p_{t_1},\ldots .
+\end{array}
+\]
+At \(u,v\) the first three incoming indices are respectively
+\((i,a,d)\) and \((i,b,c)\). Each triple has distinct entries avoiding
+the swaps. The outgoing indices at birth are \(b,a\), respectively,
+followed by fresh private labels.
+\section{Preservation, union and witnesses}\label{sec:union}
+For a later vertex \(w\) born from \(t\xrightarrow{s}t_0\), the first
+three incoming indices are \(s,q_t,p_{t_0}\). The edge avoids the
+endpoint labels, and \(q_t\ne p_{t_0}\) by privacy. The first two
+outgoing indices are \(p_t,q_{t_0}\), also distinct. Both swap indices
+at \(w\) and all subsequent entries in each list are fresh. At \(\bar w\)
+the same outgoing indices occur, using the companion arrows, and only
+the swaps enter. Thus the maps are functions and injections. Each
+arrow joins distinct vertices.
+
+In (6) the first two sources \(\bar t,z\) have fresh private labels.
+If the arrow index is a vertex, it is old, so neither source label map
+can hit it. The third index is private. For a swap with vertex index
+\(e\), its source label is \(e\) or fresh private, and neither map can
+hit \(e\). This verifies (3) on the tree.
+
+\paragraph{Preserving the age condition.}
+All configurations have disjoint new targets. Their only arrows with old
+sources are the first two of (5), one assignment per missing index and
+pair. The age inequalities hold since the only vertex indices used are
+old. To check (4), let \(e,f\) be the vertex and private labels of any
+pair and suppose \(T_e s=T_f t=w\). If \(w\) is old, the age bound makes \(f\) and its owner old, so induction applies.
+For a new \(w\), \(e\) is old, so we need only consider an old source.
+Then \(w=u\) or \(v\) and one index is \(i\).
+
+If \(i=e\), every other old private index entering this vertex belongs to
+\(\{a,b\}\), by (5), the two finite cases and the incoming lists. Such an
+\(f\) would have its owner in the original pair, forcing \(e\in\{a,b\}\),
+which is impossible. A new private \(f\) paired with a vertex label
+\(e\) in this configuration would force \(e\in\{c,d\}\), also impossible.
+
+If \(i=f\), then both \(c,d\) are fresh private labels. The only possible
+vertex index entering either initial target is \(a\). Hence \(e=a\).
+The old source has age \(\rho(x)>\rho(a)\), and the other source is new.
+This proves (4).
+
+\paragraph{Passing to the union.}
+Each round adds at most countably many countable configurations. Use disjoint new vertices and new private labels for the different
+configurations of one round. New vertex indices are first used as indices
+in the following round. Every index and pair present together
+receive an assignment by the next round. The union is infinite since
+at each round a new vertex index still needs an image at \(r\).
+No arrow is altered, and labels of existing vertices do not change.
+Any two arrows in the union occur together in a later round; hence
+functionality, injectivity and all the stated invariants persist. Thus all
+$T_i$ are total injections on the union, which is countable and infinite.
+Equations (1) and (3) persist. Substituting \(j=T_{h(y)}z\) in (3)
+gives (2). 
+\paragraph{Cancellation.}
+Fix \(x\). At its birth the only repeated targets among arrows leaving
+\(x\) come from swaps. Indeed, in the two finite configurations each
+source has at most one outgoing arrow besides swaps. In the tree an
+active vertex sends its other arrows to different neighbors, and its
+passive mate sends its companion arrows to distinct vertices created in separate
+expansions. All these targets differ from the mate. Among the swaps at
+a vertex, at most one index is a vertex, even in the equal-label case.
+Later assignments at \(x\) use distinct fresh targets. Thus
+\(i\mapsto T_i x=x\circ i\) is injective on vertex indices.
+Each \(T_i\) is itself injective, giving cancellation on the other side.
+
+Since \(h(y\circ y)=\bar y\), the squares distinguish all vertices.
+Cancelling \(x\) in (4704) therefore gives \(y=z\), which also suffices.
+Cancelling \(x\) in (12727) would give \(T_{y\circ y}x=x\), contrary to
+the absence of fixed points.
+\hfill\(\square\)
+
+
+\begin{corollary}\label{cor:minimal}
+Among sets $V$ with binary operations $\cdot,\circ$ satisfying
+$x\cdot(y\circ(z\cdot y))=x\circ z$ and
+$((x\cdot x)\cdot y)\cdot x=x\cdot y$ for every $x,y,z\in V$,
+the least cardinality of one in which the universal identity
+$x\circ(y\circ y)=x\circ(z\circ z)$ fails is $\aleph_0$.
+The same least cardinality holds for failure of the universal identity
+$x\circ(x\circ(y\circ y))=x\circ x$, and for simultaneous failure of both.
+\end{corollary}
+\begin{proof}
+The finite implication theorems in Perassi's public Lean development with
+the Claude Opus 5.5 assistant \cite{finite}, after relabelling any finite carrier
+as $\operatorname{Fin}(n)$, exclude every finite cardinality.
+Theorem~\ref{thm:main} supplies one countably infinite model failing both goals.
+\end{proof}
+
+\section{Verification and source coverage}
+The written proof in Sections~\ref{sec:extend}--\ref{sec:union} establishes
+the tree construction. Perassi's public Lean formalization with the Claude Opus 5.5 assistant
+\cite{finite},
+\href{\duet/lean/Settled/Finite713501167.lean#L266}{\texttt{fin\_L4704}}
+and
+\href{\duet/lean/Settled/Finite713501167.lean#L275}{\texttt{fin\_L12727}},
+in namespace \texttt{Fin713501167}, proves both finite implications on
+$\operatorname{Fin}(n)$ for every natural number $n$. Relabelling extends
+these statements to every finite set.
+
+Perassi's public formalization with the Claude Opus 5.6 assistant
+\cite{infinite},
+\href{\duet/lean/Settled/Infinite713501167.lean#L965}{\texttt{M713501167.model}},
+asserts a nontrivial model satisfying both laws, both cancellation properties,
+the implication from equality in (4704) to $y=z$, and failure of (12727) for
+every $x,y$.
+The declarations
+\href{\duet/lean/Settled/Infinite713501167.lean#L1084}{\texttt{A\_holds}},
+\href{\duet/lean/Settled/Infinite713501167.lean#L1086}{\texttt{B\_holds}},
+\href{\duet/lean/Settled/Infinite713501167.lean#L1088}{\texttt{not\_L4704}}
+and
+\href{\duet/lean/Settled/Infinite713501167.lean#L1093}{\texttt{not\_L12727}}
+in that namespace expose the laws and the two negative answers.
+The carrier built in the proof is a subtype of $\mathbb{N}$. The construction
+uses finite extensions of at most four vertex pairs, rather than the tree in
+Section~\ref{sec:tree}. Countability follows from that carrier; infinitude
+follows from either finite implication theorem. Countable infinitude is not
+an explicit conjunct of the displayed \texttt{model} declaration.
+
+The accompanying \texttt{check.py} retains three generations per tree
+extension and checks (A) on all triples and (B) on all pairs of six selected
+inputs, allowing intermediate values outside that sample. It tests both
+goals in every sampled row and the invariants on all recorded arrows,
+exempting frontier directions from the missing companion equation.
+It exercises every exceptional extension case. These finite partial diagrams
+supplement the written proof. The README specifies the exact sample,
+counts, witnesses and reproduction command.
+
+Only the two goals of pair 713501167 are answered here. The other census pairs
+have different hypotheses and are not conclusions of this construction.
+This result was found with trureturing, the authors' AI orchestration system;
+its Codex agents wrote the proof, and the note is deposited only after an
+independent review passes it.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{posing} Carlo Perassi, \emph{Open problems}, Duet,
+``Eight open items from the census of pairs'', row 713501167, version of 23 December 2026.
+\href{\posing/docs/open-problems.md#eight-open-items-from-the-census-of-pairs}{Pinned source}.
+\bibitem{current} Carlo Perassi, \emph{Open problems}, Duet,
+``Six open items from the census of pairs'', 28 December 2026.
+\href{\duet/docs/open-problems.md#six-open-items-from-the-census-of-pairs}{Pinned source}.
+\bibitem{finite} Carlo Perassi with the Claude Opus 5.5 assistant,
+\emph{Finite713501167.lean}, Duet, 20 December 2026, finite implications.
+\href{\duet/lean/Settled/Finite713501167.lean}{Lean source}.
+\bibitem{infinite} Carlo Perassi with the Claude Opus 5.6 assistant,
+\emph{Infinite713501167.lean}, Duet, 28 December 2026,
+\href{\duet/lean/Settled/Infinite713501167.lean}{Lean source}.
+\bibitem{etp} Matthew Bolan et al., \emph{The Equational Theories Project:
+Advancing Collaborative Mathematical Research at Scale}, arXiv:2512.07087v2,
+16 December 2025, Theorem~5.12, p.~27.
+\url{https://arxiv.org/abs/2512.07087v2}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
